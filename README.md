@@ -652,6 +652,14 @@ task.start();
 > 
 
 > 高级下载接口支持断点续传，所以会在下载前先发起 HEAD 请求获取文件信息。如果您使用的是临时密钥或者使用子账号访问，请确保权限列表中包含 HeadObject 的权限。
-> 
+>
 
 
+#### 版本兼容性说明（HarmonyOS）
+
+- 适配平台：HarmonyOS NEXT / OpenHarmony。
+- 最低兼容 API：API 12（HarmonyOS 5.0 / SDK 5.0.0 及以上）。
+- 编译要求：需使用 DevEco Studio 6.0 及以上版本。
+- 实现形态：基于 ArkTS / 原生鸿蒙能力，兼容 API 12 及以上版本。
+
+> 本说明依据仓库现有信息补充，未改动任何源码与对外 API。
