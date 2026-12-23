@@ -14,7 +14,8 @@ import { CosError, CosErrorCode, CosXmlBaseService,
   CredentialCallBack,
   GetObjectResult,
   HttpProgress,
-  ListPartsRequest} from '../../../../Index';
+  ListPartsRequest,
+  COSStorageClass} from '../../../../Index';
 import { TestConst } from './common/TestConst';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import http from '@ohos.net.http';
@@ -231,6 +232,17 @@ export default function commonTest(cosXmlBaseService: CosXmlBaseService) {
       XmlUtils.obj2xml([]);
       XmlUtils.obj2xml(new Object())
 
+      done();
+    })
+    it('COSStorageClass_ExpressAndCold', 0, async (done: Function) => {
+      // 需求：【SDK-鸿蒙】支持Express/ExpressLite及冷存储（含单AZ与多AZ）
+      // 验证 Express 系列与冷存储 4 个新增 / 已有枚举值正确透出
+      expect(COSStorageClass.EXPRESS).assertEqual('EXPRESS');
+      expect(COSStorageClass.EXPRESS_LITE).assertEqual('EXPRESS_LITE');
+      expect(COSStorageClass.MAZ_EXPRESS).assertEqual('MAZ_EXPRESS');
+      expect(COSStorageClass.MAZ_EXPRESS_LITE).assertEqual('MAZ_EXPRESS_LITE');
+      expect(COSStorageClass.COLD).assertEqual('COLD');
+      expect(COSStorageClass.MAZ_COLD).assertEqual('MAZ_COLD');
       done();
     })
   })

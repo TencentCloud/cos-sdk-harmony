@@ -8,6 +8,7 @@ import bucketTest from './Bucket.test';
 import bucketModelTest from './BucketModel.test';
 import cosServiceTest from './CosService.test';
 import customNetworkTest from './CustomNetwork.test';
+import expressAndColdTest from './ExpressAndCold.test';
 import downloadTest from './transfer/Download.test';
 import transferStateTest from './transfer/TransferState.test';
 import transferStateMachineTest from './transfer/TransferStateMachine.test';
@@ -45,6 +46,8 @@ export default function testsuite() {
   cosRetryTest();
   // 自定义网络层测试（基于 @ohos.net.http）
   customNetworkTest();
+  // Express / ExpressLite / 冷存储端到端测试（走 NEW_COS_* 账号与指定桶，避免触发告警）[需要配置hosts，只能本地测试 不能进流水线]
+  expressAndColdTest();
 
   // 最终整体执行时再放开，不然单独执行某个case的时候也会执行两遍
   // 无秘钥的cos service

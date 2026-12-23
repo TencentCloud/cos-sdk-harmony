@@ -40,8 +40,8 @@
       "name": "cosTransferPractice",
       "dependencies": {
         "@tencentcloud/cos": {
-          "specifier": "file:cosTransferPractice/cosSdk-1.2.5.har",
-          "version": "file:cosTransferPractice/cosSdk-1.2.5.har"
+          "specifier": "file:cosTransferPractice/cosSdk-1.2.6.har",
+          "version": "file:cosTransferPractice/cosSdk-1.2.6.har"
         }
       },
       "devDependencies": {},
@@ -83,8 +83,8 @@
       "dynamic": false,
       "maskedByOverrideDependencyMap": false
     },
-    "@tencentcloud/cos@file:cosTransferPractice/cosSdk-1.2.5.har": {
-      "storePath": "oh_modules/.ohpm/@tencentcloud+cos@ylzkmdrboqbwxvk92v8mb4jbyyiwh98zpzfnm+oh1ek=",
+    "@tencentcloud/cos@file:cosTransferPractice/cosSdk-1.2.6.har": {
+      "storePath": "oh_modules/.ohpm/@tencentcloud+cos@pqnzeb6ofcrpbgnsodt1zf+er5wa9h537mao35yy0z0=",
       "dependencies": {
         "@tencentcloud/foundation": "cosSdk/foundation123.har"
       },

@@ -1,3 +1,6 @@
+## 1.2.6
+- 支持Express/ExpressLite及冷存储（含单AZ与多AZ）
+
 ## 1.2.5
 - 新增 8 个 Bucket 级接口：PutBucket、DeleteBucket、Put/GetBucketAccelerate、Put/GetBucketVersioning、GetBucketLocation
 - 新增传输状态回调 `TransferTask.onState`

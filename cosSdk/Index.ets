@@ -84,6 +84,10 @@ export { PutObjectRequest } from './src/main/ets/model/object/PutObjectRequest'
 
 export { PutObjectResult } from './src/main/ets/model/object/PutObjectResult'
 
+export { CopyObjectRequest } from './src/main/ets/model/object/CopyObjectRequest'
+
+export { CopyObjectResult } from './src/main/ets/model/object/CopyObjectResult'
+
 export type { TransferRequest } from './src/main/ets/model/object/TransferRequest'
 
 export { UploadPartRequest } from './src/main/ets/model/object/UploadPartRequest'

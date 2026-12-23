@@ -42,6 +42,8 @@ import { DownloadTask } from './transfer/DownloadTask';
 import { TransferRequest } from './model/object/TransferRequest';
 import { Callback } from '@ohos.base';
 import { PutObjectRequest } from './model/object/PutObjectRequest';
+import { CopyObjectRequest } from './model/object/CopyObjectRequest';
+import { CopyObjectResult } from './model/object/CopyObjectResult';
 import { UploadPartRequest } from './model/object/UploadPartRequest';
 import { UploadPartResult } from './model/object/UploadPartResult';
 import { ResponseFileConverter } from './converter/ResponseFileConverter';
@@ -452,6 +454,12 @@ export class CosXmlBaseService {
 
   public async putObject(request: PutObjectRequest): Promise<PutObjectResult> {
     let result = await this.execute(request, new PutObjectResult());
+    result.accessUrl = this.getAccessUrl(request);
+    return result;
+  }
+
+  public async copyObject(request: CopyObjectRequest): Promise<CopyObjectResult> {
+    let result = await this.execute(request, new CopyObjectResult());
     result.accessUrl = this.getAccessUrl(request);
     return result;
   }
