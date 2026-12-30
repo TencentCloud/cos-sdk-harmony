@@ -14,22 +14,41 @@ export class RequestFileBodyWrapper extends RequestBodySerializer {
     this.length = length;
   }
 
-  body(): ArrayBuffer {
-    let file = fs.openSync(this.filePath,0);
-    let state = fs.statSync(file.fd);
-    if (this.length == 0) {
-      this.length = state.size;
-      this.offset = 0;
-    }
-
-    let arrayBuffer = new ArrayBuffer(this.length);
-    let option: ReadOptions = {
+  private readOptions(): ReadOptions {
+    return {
       offset: this.offset,
       length: this.length
     };
-    fs.readSync(file.fd,arrayBuffer,option);
-    fs.closeSync(file);
-    return arrayBuffer;
+  }
+
+  body(): ArrayBuffer {
+    const file: fs.File = fs.openSync(this.filePath, fs.OpenMode.READ_ONLY);
+    try {
+      if (this.length == 0) {
+        this.length = fs.statSync(file.fd).size;
+        this.offset = 0;
+      }
+      const buffer: ArrayBuffer = new ArrayBuffer(this.length);
+      fs.readSync(file.fd, buffer, this.readOptions());
+      return buffer;
+    } finally {
+      fs.closeSync(file);
+    }
+  }
+
+  async bodyAsync(): Promise<ArrayBuffer> {
+    const file: fs.File = await fs.open(this.filePath, fs.OpenMode.READ_ONLY);
+    try {
+      if (this.length == 0) {
+        this.length = (await fs.stat(file.fd)).size;
+        this.offset = 0;
+      }
+      const buffer: ArrayBuffer = new ArrayBuffer(this.length);
+      await fs.read(file.fd, buffer, this.readOptions());
+      return buffer;
+    } finally {
+      await fs.close(file);
+    }
   }
 
   contentType(): string {

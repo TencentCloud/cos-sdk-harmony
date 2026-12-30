@@ -89,8 +89,8 @@ export class HttpRequest<T> {
     this.headers.set(HttpHeader.USER_AGENT, userAgent);
   }
 
-  async prepareRequestData() {
-    let buffer = this.requestBodySerializer?.body();
+  async prepareRequestData(fileBody?: ArrayBuffer): Promise<void> {
+    const buffer: string | ArrayBuffer | undefined = fileBody ?? this.requestBodySerializer?.body();
     if (this.isNeedMD5 && buffer) {
       if (buffer instanceof ArrayBuffer) {
         let md5 = await CryptoUtil.qcloudMd5ArrayBuffer(buffer);
@@ -156,8 +156,8 @@ export class HttpRequest<T> {
     return url;
   }
 
-  buildBody(): rcp.RequestContent {
-    let body = this.requestBodySerializer?.body()
+  buildBody(fileBody?: ArrayBuffer): rcp.RequestContent {
+    let body: string | ArrayBuffer | undefined = fileBody ?? this.requestBodySerializer?.body();
     let headers: Record<string, string> = {};
     this.headers.forEach((value, key) => {
       if (key) {

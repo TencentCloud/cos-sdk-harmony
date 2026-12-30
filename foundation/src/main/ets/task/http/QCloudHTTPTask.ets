@@ -1,7 +1,8 @@
 import { QCloudEventType, QCloudTask } from '../base/QCloudTask';
 import { QCloudTransferData } from '../base/QCloudTransferData';
 import { QCloudRequestData } from './QCloudRequestData';
-import { HttpRequest } from '../../net/HttpRequest';
+import { RequestFileBodyWrapper } from '../../net/RequestFileBodyWrapper';
+import { RequestBodySerializer } from '../../net/RequestBodySerializer';
 import { QCloudSignatureBuilder } from '../../authentation/QCloudSignatureBuilder';
 import emitter from '@ohos.events.emitter';
 import { Callback } from '@ohos.base';
@@ -51,7 +52,11 @@ export class QCloudHTTPTask<T> extends QCloudTask {
   }
 
   async buildRequestData():Promise<boolean>{
-    await this.httpRequest.prepareRequestData();
+    // 每次请求（含重试）只读一次文件，确保 MD5 和发送内容使用同一份数据。
+    const serializer: RequestBodySerializer | undefined = this.httpRequest.requestBodySerializer;
+    const fileBody: ArrayBuffer | undefined = serializer instanceof RequestFileBodyWrapper ?
+      await serializer.bodyAsync() : undefined;
+    await this.httpRequest.prepareRequestData(fileBody);
     // 根据域名切换标记决定是否使用备用域名
     let change = this.retry.isHostSwitched();
     // 重试时添加重试标记头（重试次数 > 0 表示正在重试）
@@ -86,7 +91,7 @@ export class QCloudHTTPTask<T> extends QCloudTask {
     }
     this.requestData.url = url;
     this.requestData.headers = this.httpRequest.buildHeader();
-    this.requestData.content = this.httpRequest.buildBody();
+    this.requestData.content = this.httpRequest.buildBody(fileBody);
     this.requestData.method = this.httpRequest.method;
     this.requestData.requestConfiguration = this.httpRequest.buildRequestConfiguration();
     this.requestData.progressGranularity = this.httpRequest.progressGranularity;
